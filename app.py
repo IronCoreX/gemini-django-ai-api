@@ -15,8 +15,9 @@ user_input = input("Ask Gemini: ")
 def generate_with_retry(client, user_input, max_attempts=3):
     for attempt in range(1, max_attempts + 1):
         try:
+            gemini_model = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
             response = client.models.generate_content(
-                model = "gemini-3.5-flash",
+                model = gemini_model,
                 contents=user_input
             )
             return response
